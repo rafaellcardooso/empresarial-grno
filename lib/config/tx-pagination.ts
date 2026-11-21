@@ -1,6 +1,9 @@
 /** Tamanho padrão de página da listagem TX. */
 export const TX_LIST_PAGE_SIZE = 50;
 
+/** Tamanho de página do histórico TX no drawer (cards densos). */
+export const TX_HISTORY_DRAWER_PAGE_SIZE = 5;
+
 /** Limite máximo aceito pela API TX. */
 export const TX_LIST_MAX_PAGE_SIZE = 200;
 

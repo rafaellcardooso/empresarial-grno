@@ -8,7 +8,7 @@ import { formatDateTimePtBr } from "@/lib/format/datetime";
 import { formatOpticalValue } from "@/lib/format/tx-optical";
 import { fetchJson } from "@/lib/http/fetch-json";
 import type { TxOpticalSample } from "@/lib/models/tx";
-import { txTotalPages } from "@/lib/config/tx-pagination";
+import { TX_HISTORY_DRAWER_PAGE_SIZE, txTotalPages } from "@/lib/config/tx-pagination";
 
 type TxHistorySectionProps = {
   designacao: string;
@@ -29,7 +29,7 @@ export function TxHistorySection({ designacao }: TxHistorySectionProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
-  const [pageSize, setPageSize] = useState(50);
+  const [pageSize, setPageSize] = useState(TX_HISTORY_DRAWER_PAGE_SIZE);
   const [rows, setRows] = useState<TxOpticalSample[]>([]);
 
   useEffect(() => {
@@ -41,6 +41,7 @@ export function TxHistorySection({ designacao }: TxHistorySectionProps) {
     const params = new URLSearchParams({
       designacao,
       page: String(page),
+      limit: String(TX_HISTORY_DRAWER_PAGE_SIZE),
     });
 
     setLoading(true);
@@ -164,15 +165,17 @@ export function TxHistorySection({ designacao }: TxHistorySectionProps) {
               </li>
             ))}
           </ul>
-          <ListPagination
-            currentPage={page}
-            pageSize={pageSize}
-            totalItems={total}
-            totalPages={totalPages}
-            onPageChange={setPage}
-            disabled={loading}
-            ariaLabel="Paginação do histórico TX"
-          />
+          <div className="tx-history__pagination">
+            <ListPagination
+              currentPage={page}
+              pageSize={pageSize}
+              totalItems={total}
+              totalPages={totalPages}
+              onPageChange={setPage}
+              disabled={loading}
+              ariaLabel="Paginação do histórico TX"
+            />
+          </div>
         </>
       )}
     </section>

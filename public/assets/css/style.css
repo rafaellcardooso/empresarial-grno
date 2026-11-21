@@ -5084,6 +5084,15 @@ a.sir-report-summary__metric:focus-visible {
   font-weight: 600;
 }
 
+.tx-history__pagination {
+  margin-top: 0.25rem;
+}
+
+.tx-history__pagination .notification-history-pagination {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .tx-history-report__filters {
   margin-bottom: 0.75rem;
 }
