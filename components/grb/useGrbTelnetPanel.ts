@@ -5,6 +5,7 @@ import type { GrbTelnetExecuteResult } from "@/components/grb/grb-telnet-form-ty
 import { useGrbTelnetInterfaces } from "@/components/grb/useGrbTelnetInterfaces";
 import { useGrbTelnetPanelSections } from "@/components/grb/useGrbTelnetPanelSections";
 import { useGrbTelnetVprn } from "@/components/grb/useGrbTelnetVprn";
+import { copyTextToClipboard } from "@/lib/browser/clipboard";
 import {
   GRB_CUSTOM_EQUIPMENT_VALUE,
   GRB_CUSTOM_INTERFACE_VALUE,
@@ -282,13 +283,13 @@ export function useGrbTelnetPanel({ baseUrl, userRole }: UseGrbTelnetPanelInput)
   };
 
   const handleCopy = async (value: string, label: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopyFeedback(label);
-      window.setTimeout(() => setCopyFeedback(null), 2000);
-    } catch {
+    const copied = await copyTextToClipboard(value);
+    if (!copied) {
       setCopyFeedback(null);
+      return;
     }
+    setCopyFeedback(label);
+    window.setTimeout(() => setCopyFeedback(null), 2000);
   };
 
   return {

@@ -4,6 +4,7 @@ import type { GrbTelnetExecuteResult } from "@/components/grb/grb-telnet-form-ty
 export type GrbTelnetExecuteFeedbackProps = {
   executeError: string | null;
   executeResult: GrbTelnetExecuteResult | null;
+  copyFeedback: string | null;
   onCopy: (value: string, label: string) => void;
 };
 
@@ -11,6 +12,7 @@ export type GrbTelnetExecuteFeedbackProps = {
 export function GrbTelnetExecuteFeedback({
   executeError,
   executeResult,
+  copyFeedback,
   onCopy,
 }: GrbTelnetExecuteFeedbackProps) {
   return (
@@ -25,6 +27,7 @@ export function GrbTelnetExecuteFeedback({
         <GrbTelnetResultCard
           command={executeResult.command}
           output={executeResult.output}
+          copyFeedback={copyFeedback}
           onCopy={onCopy}
         />
       ) : null}

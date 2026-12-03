@@ -21,13 +21,13 @@ export function GrbTelnetPreviewCard({
         <button
           type="button"
           className="btn btn-outline-secondary btn-sm mt-2"
-          onClick={() => onCopy(commandPreview, commandPreview)}
+          onClick={() => void onCopy(commandPreview, commandPreview)}
         >
           Copiar
         </button>
       ) : null}
-      {copyFeedback ? (
-        <div className="form-text text-success mt-2">Copiado: {copyFeedback}</div>
+      {copyFeedback && copyFeedback !== "saída" ? (
+        <div className="form-text text-success mt-2">Copiado</div>
       ) : null}
     </ContentCard>
   );
@@ -36,23 +36,34 @@ export function GrbTelnetPreviewCard({
 type GrbTelnetResultCardProps = {
   command: string;
   output: string;
+  copyFeedback: string | null;
   onCopy: (value: string, label: string) => void;
 };
 
 /** Exibe saída telnet e comando enviado. */
-export function GrbTelnetResultCard({ command, output, onCopy }: GrbTelnetResultCardProps) {
+export function GrbTelnetResultCard({
+  command,
+  output,
+  copyFeedback,
+  onCopy,
+}: GrbTelnetResultCardProps) {
+  const outputCopied = copyFeedback === "saída";
+
   return (
     <ContentCard
       title="Resposta telnet"
       bodyClassName="p-3"
       headerAside={
-        <button
-          type="button"
-          className="btn btn-outline-secondary btn-sm"
-          onClick={() => onCopy(output, "saída")}
-        >
-          Copiar saída
-        </button>
+        <div className="d-flex align-items-center gap-2">
+          {outputCopied ? <span className="form-text text-success mb-0">Copiado</span> : null}
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            onClick={() => void onCopy(output, "saída")}
+          >
+            Copiar saída
+          </button>
+        </div>
       }
     >
       <p className="text-body-secondary small mb-2">

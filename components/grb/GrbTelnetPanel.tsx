@@ -67,6 +67,7 @@ export function GrbTelnetPanel({ baseUrl }: GrbTelnetPanelProps) {
       <GrbTelnetExecuteFeedback
         executeError={panel.executeError}
         executeResult={panel.executeResult}
+        copyFeedback={panel.copyFeedback}
         onCopy={panel.handleCopy}
       />
     </div>
